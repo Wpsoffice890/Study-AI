@@ -312,23 +312,34 @@ div[data-testid="stForm"]:has(input[aria-label="qa_question_input"]) button[kind
 [data-testid="stSidebar"] hr {{
     border-color: rgba(148, 163, 184, 0.22) !important;
 }}
-[data-testid="stSidebar"] button {{
-    background: rgba(255, 255, 255, 0.10) !important;
-    border: 1px solid rgba(199, 210, 254, 0.35) !important;
-    color: #FFFFFF !important;
-    border-radius: 999px !important;
-}}
-[data-testid="stSidebar"] button:hover {{
-    background: rgba(99, 102, 241, 0.35) !important;
-    border-color: #818CF8 !important;
-}}
 [data-testid="stSidebar"] textarea,
 [data-testid="stSidebar"] [data-baseweb="select"] > div {{
     background: #FFFFFF !important;
-    color: #0F172A !important;
+    color: #000000 !important;
     border-radius: 12px !important;
 }}
-[data-testid="stSidebar"] textarea {{ color: #0F172A !important; }}
+[data-testid="stSidebar"] textarea {{ color: #000000 !important; }}
+[data-testid="stSidebar"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-baseweb="select"] input,
+[data-testid="stSidebar"] [data-baseweb="select"] span,
+[data-testid="stSidebar"] [data-baseweb="select"] div[class*="value"],
+[data-testid="stSidebar"] [data-baseweb="select"] div[class*="singleValue"] {{
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] svg {{
+    fill: #000000 !important;
+    color: #000000 !important;
+}}
+[data-baseweb="popover"] li,
+[data-baseweb="popover"] [role="option"] {{
+    color: #000000 !important;
+    background: #FFFFFF !important;
+}}
+[data-baseweb="popover"] [role="option"]:hover {{
+    background: #EEF2FF !important;
+}}
 [data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {{
     background: #FFFFFF !important;
     border-radius: 14px !important;
@@ -338,14 +349,22 @@ div[data-testid="stForm"]:has(input[aria-label="qa_question_input"]) button[kind
     color: #1E293B !important;
 }}
 [data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button {{
-    background: #F1F5F9 !important;
-    color: #0F172A !important;
-    border: 1px solid #CBD5E1 !important;
+    background: #EEF2FF !important;
+    color: #1E1B4B !important;
+    border: 1px solid #A5B4FC !important;
+    box-shadow: none !important;
 }}
+
+/* Dark readable text inside sidebar white alert/info/success boxes */
 [data-testid="stSidebar"] [data-testid="stAlert"] {{
-    background: rgba(255, 255, 255, 0.12) !important;
-    border: 1px solid rgba(148, 163, 184, 0.28) !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #C7D2FE !important;
     border-radius: 12px !important;
+}}
+[data-testid="stSidebar"] [data-testid="stAlert"] *,
+[data-testid="stSidebar"] [data-testid="stAlert"] p {{
+    color: #1E1B4B !important;
+    font-weight: 500 !important;
 }}
 
 /* Global Buttons */
@@ -365,6 +384,41 @@ div.stButton > button[kind="primary"] {{
     background: linear-gradient(90deg, #1E1B4B 0%, #3730A3 100%) !important;
     color: #FFFFFF !important; border: none !important;
     box-shadow: 0 6px 18px rgba(49, 46, 129, 0.30) !important;
+}}
+
+/* ALWAYS-ON Indigo-Violet Sign Out button */
+[data-testid="stSidebar"] [class*="st-key-signout_btn"] button,
+[data-testid="stSidebar"] div.st-key-signout_btn > button,
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"]:has(> div > div > .signout-wrap) button,
+[data-testid="stSidebar"] .signout-wrap + div button,
+[data-testid="stSidebar"] .signout-wrap ~ div button {{
+    background: linear-gradient(90deg, #4F46E5 0%, #6366F1 100%) !important;
+    background-color: #4F46E5 !important;
+    border: 1.5px solid #818CF8 !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35) !important;
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    min-height: 44px !important;
+}}
+[data-testid="stSidebar"] [class*="st-key-signout_btn"] button:hover,
+[data-testid="stSidebar"] div.st-key-signout_btn > button:hover,
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"]:has(> div > div > .signout-wrap) button:hover,
+[data-testid="stSidebar"] .signout-wrap + div button:hover {{
+    background: linear-gradient(90deg, #4338CA 0%, #4F46E5 100%) !important;
+    background-color: #4338CA !important;
+    border-color: #C7D2FE !important;
+    transform: translateY(-1px);
+}}
+[data-testid="stSidebar"] [class*="st-key-signout_btn"] button *,
+[data-testid="stSidebar"] div.st-key-signout_btn > button *,
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"]:has(> div > div > .signout-wrap) button *,
+[data-testid="stSidebar"] .signout-wrap + div button * {{
+    color: #FFFFFF !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
 }}
 
 /* Guaranteed Visible Multicolor Google Icon */
@@ -739,60 +793,42 @@ if not st.session_state["logged_in"]:
                 st.markdown("<div style='text-align:center;color:#64748B;font-size:0.78rem;margin-top:14px;'>Protected by <b>StudyAI</b> • Encrypted login & email verification</div>", unsafe_allow_html=True)
 
     with right_col:
-        st.markdown("""
-        <div class="login-right-panel">
-            <div style="text-align:center;margin-bottom:44px;">
-                <div style="font-size:3rem;font-weight:900;line-height:1.1;letter-spacing:-0.025em;color:#FFFFFF;">
-                    Study smarter,<br/>not harder.
-                </div>
-                <div style="color:#CBD5E1;font-size:1.02rem;margin-top:14px;line-height:1.5;">
-                    Your personalized AI companion for notes,<br/>summaries, and exam mastery.
-                </div>
-            </div>
-            <div style="position:relative;max-width:460px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:18px;">
-                <!-- Card 1: Flashcards AI (Left) -->
-                <div class="login-glass-card" style="width:240px;align-self:flex-start;">
-                    <div class="login-card-hdr">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7D2FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        Flashcards AI
-                    </div>
-                    <div style="display:flex;align-items:center;gap:8px;color:#CBD5E1;font-size:0.84rem;margin-top:9px;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.4"><circle cx="12" cy="12" r="9" stroke-opacity="0.3"/><path d="M12 3a9 9 0 1 1-6.36 2.64"/></svg>
-                        94% Mastered
-                    </div>
-                    <div>
-                        <span class="login-pill">Biology</span>
-                        <span class="login-pill">Calculus</span>
-                    </div>
-                </div>
-
-                <!-- Card 2: AI Summary (Right, staggered up slightly) -->
-                <div class="login-glass-card" style="width:255px;align-self:flex-end;margin-top:-68px;">
-                    <div class="login-card-hdr">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7D2FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                        AI Summary
-                    </div>
-                    <div style="color:#CBD5E1;font-size:0.81rem;line-height:1.45;margin-top:8px;">
-                        • Key concepts distilled into crisp takeaways, examples, and exam notes...
-                    </div>
-                    <div style="color:#A5B4FC;font-size:0.76rem;font-weight:600;margin-top:8px;">
-                        Generated in 2.4s
-                    </div>
-                </div>
-
-                <!-- Card 3: Study Plan (Center-bottom) -->
-                <div class="login-glass-card" style="width:220px;align-self:center;margin-right:34px;margin-top:4px;">
-                    <div class="login-card-hdr">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7D2FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                        Study Plan
-                    </div>
-                    <div style="color:#CBD5E1;font-size:0.82rem;margin-top:5px;">
-                        Exam Prep • Week 3
-                    </div>
-                </div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        panel_html = (
+            '<div class="login-right-panel">'
+            '<div style="text-align:center;margin-bottom:44px;">'
+            '<div style="font-size:3rem;font-weight:900;line-height:1.1;letter-spacing:-0.025em;color:#FFFFFF;">'
+            'Study smarter,<br/>not harder.'
+            '</div>'
+            '<div style="color:#CBD5E1;font-size:1.02rem;margin-top:14px;line-height:1.5;">'
+            'Your personalized AI companion for notes,<br/>summaries, and exam mastery.'
+            '</div></div>'
+            '<div style="position:relative;max-width:460px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:18px;">'
+            '<div class="login-glass-card" style="width:240px;align-self:flex-start;">'
+            '<div class="login-card-hdr">'
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7D2FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
+            'Flashcards AI</div>'
+            '<div style="display:flex;align-items:center;gap:8px;color:#CBD5E1;font-size:0.84rem;margin-top:9px;">'
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.4"><circle cx="12" cy="12" r="9" stroke-opacity="0.3"/><path d="M12 3a9 9 0 1 1-6.36 2.64"/></svg>'
+            '94% Mastered</div>'
+            '<div><span class="login-pill">Biology</span><span class="login-pill">Calculus</span></div>'
+            '</div>'
+            '<div class="login-glass-card" style="width:255px;align-self:flex-end;margin-top:-68px;">'
+            '<div class="login-card-hdr">'
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7D2FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
+            'AI Summary</div>'
+            '<div style="color:#CBD5E1;font-size:0.81rem;line-height:1.45;margin-top:8px;">'
+            '• Key concepts distilled into crisp takeaways, examples, and exam notes...'
+            '</div>'
+            '<div style="color:#A5B4FC;font-size:0.76rem;font-weight:600;margin-top:8px;">Generated in 2.4s</div>'
+            '</div>'
+            '<div class="login-glass-card" style="width:220px;align-self:center;margin-right:34px;margin-top:4px;">'
+            '<div class="login-card-hdr">'
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7D2FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
+            'Study Plan</div>'
+            '<div style="color:#CBD5E1;font-size:0.82rem;margin-top:5px;">Exam Prep • Week 3</div>'
+            '</div></div></div>'
+        )
+        st.markdown(panel_html, unsafe_allow_html=True)
     st.stop()
 
 # ==========================================
@@ -896,7 +932,8 @@ with st.sidebar:
         st.markdown("### StudyAI Assistant")
 
     st.markdown(f"<div style='text-align:center;color:#CBD5E1;font-size:0.86rem;margin-bottom:10px;'>Signed in as <b>{st.session_state['user_name']}</b></div>", unsafe_allow_html=True)
-    if st.button("Sign Out", use_container_width=True):
+    st.markdown('<div class="signout-wrap"></div>', unsafe_allow_html=True)
+    if st.button("Sign Out", key="signout_btn", use_container_width=True):
         st.session_state["logged_in"] = False
         st.session_state["user_email"] = ""
         st.session_state["user_name"] = ""
