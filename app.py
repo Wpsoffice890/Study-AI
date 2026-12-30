@@ -340,6 +340,10 @@ div[data-testid="stForm"]:has(input[aria-label="qa_question_input"]) button[kind
     fill: #000000 !important;
     color: #000000 !important;
 }}
+[data-testid="stSidebar"] [data-baseweb="select"] svg path {{
+    fill: #000000 !important;
+    stroke: #000000 !important;
+}}
 [data-baseweb="popover"] li,
 [data-baseweb="popover"] [role="option"] {{
     color: #000000 !important;
@@ -401,18 +405,6 @@ div.stButton > button[kind="primary"] {{
     box-shadow: 0 6px 18px rgba(49, 46, 129, 0.30) !important;
 }}
 
-/* Form submit buttons (Sign in ->, Reset Password) */
-[data-testid="stFormSubmitButton"] > button,
-[data-testid="stFormSubmitButton"] > button[kind="primaryFormSubmit"],
-[data-testid="stFormSubmitButton"] > button * {{
-    background: linear-gradient(90deg, #1E1B4B 0%, #3730A3 100%) !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    border: none !important;
-    border-radius: 999px !important;
-    font-weight: 700 !important;
-}}
-
 /* ALWAYS-ON Indigo-Violet Sign Out button */
 [data-testid="stSidebar"] [class*="st-key-signout_btn"] button,
 [data-testid="stSidebar"] div.st-key-signout_btn > button,
@@ -468,16 +460,82 @@ button[kind="headerNoPadding"] {{
     color: #FFFFFF !important;
 }}
 
-/* Login page labels, tabs & expander: black ONLY when sidebar is hidden */
-.stApp:has([data-testid="stSidebar"][style*="display: none"]) [data-testid="stWidgetLabel"],
-.stApp:has([data-testid="stSidebar"][style*="display: none"]) [data-testid="stWidgetLabel"] *,
-.stApp:has([data-testid="stSidebar"][style*="display: none"]) button[data-baseweb="tab"],
-.stApp:has([data-testid="stSidebar"][style*="display: none"]) button[data-baseweb="tab"] *,
-.stApp:has([data-testid="stSidebar"][style*="display: none"]) [data-testid="stExpander"] summary,
-.stApp:has([data-testid="stSidebar"][style*="display: none"]) [data-testid="stExpander"] summary * {{
+/* ===== EXACT LOGIN PAGE STYLING (.login-auth-scope) ===== */
+.login-auth-scope button[data-baseweb="tab"],
+.login-auth-scope button[data-baseweb="tab"] * {{
     color: #0F172A !important;
     -webkit-text-fill-color: #0F172A !important;
     opacity: 1 !important;
+    font-weight: 600 !important;
+}}
+.login-auth-scope button[data-baseweb="tab"][aria-selected="true"],
+.login-auth-scope button[data-baseweb="tab"][aria-selected="true"] * {{
+    color: #3730A3 !important;
+    -webkit-text-fill-color: #3730A3 !important;
+    font-weight: 700 !important;
+}}
+.login-auth-scope [data-testid="stWidgetLabel"],
+.login-auth-scope [data-testid="stWidgetLabel"] * {{
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}}
+.login-auth-scope [data-testid="stForm"] {{
+    background: #FFFFFF !important;
+    border: 1.5px solid #CBD5E1 !important;
+    border-radius: 16px !important;
+    padding: 20px 20px 16px 20px !important;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05) !important;
+}}
+.login-auth-scope [data-testid="stTextInput"] > div > div {{
+    background: #2B2B2B !important;
+    border: 1px solid #3F3F46 !important;
+    border-radius: 10px !important;
+}}
+.login-auth-scope [data-testid="stTextInput"] input {{
+    background: transparent !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}}
+.login-auth-scope [data-testid="stTextInput"] input::placeholder {{
+    color: #A1A1AA !important;
+    -webkit-text-fill-color: #A1A1AA !important;
+    opacity: 1 !important;
+}}
+.login-auth-scope [data-testid="stTextInput"] button {{
+    background: transparent !important;
+    border: none !important;
+    color: #E4E4E7 !important;
+}}
+.login-auth-scope [data-testid="stFormSubmitButton"] > button,
+.login-auth-scope [data-testid="stFormSubmitButton"] > button[kind="primaryFormSubmit"] {{
+    background: linear-gradient(90deg, #1E1B4B 0%, #3730A3 100%) !important;
+    background-color: #3730A3 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+    min-height: 44px !important;
+    box-shadow: 0 6px 18px rgba(49, 46, 129, 0.30) !important;
+}}
+.login-auth-scope [data-testid="stFormSubmitButton"] > button * {{
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}}
+.login-auth-scope [data-testid="stExpander"] {{
+    background: #FFFFFF !important;
+    border: 1.5px solid #CBD5E1 !important;
+    border-radius: 12px !important;
+    margin-top: 10px !important;
+}}
+.login-auth-scope [data-testid="stExpander"] summary,
+.login-auth-scope [data-testid="stExpander"] summary * {{
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
 }}
 
 /* Guaranteed Visible Multicolor Google Icon */
@@ -486,7 +544,8 @@ div.st-key-google_login_btn > button {{
     color: #1F2937 !important;
     -webkit-text-fill-color: #1F2937 !important;
     border: 1.5px solid #CBD5E1 !important;
-    border-radius: 10px !important;
+    border-radius: 999px !important;
+    min-height: 44px !important;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
 }}
 div.st-key-google_login_btn > button:hover {{
@@ -754,6 +813,7 @@ if not st.session_state["logged_in"]:
     left_col, right_col = st.columns([1, 1.12], gap="large")
 
     with left_col:
+        st.markdown('<div class="login-auth-scope">', unsafe_allow_html=True)
         st.markdown("<div style='height:18px;'></div>", unsafe_allow_html=True)
         logo_html = (
             f'<img src="data:image/png;base64,{logo_b64}" style="height:120px;margin-bottom:4px;mix-blend-mode:multiply;" />'
@@ -871,12 +931,14 @@ if not st.session_state["logged_in"]:
                                 }
                                 st.rerun()
                 with tab_up:
-                    up_name = st.text_input("Full Name", placeholder="Your name", key="up_name")
-                    up_email = st.text_input("Email address", placeholder="name@example.com", key="up_email")
-                    up_pass = st.text_input("Password", type="password", placeholder="8+ chars, A-Z, a-z, 0-9, symbol", key="up_pass")
-                    up_pass2 = st.text_input("Confirm Password", type="password", placeholder="Re-enter password", key="up_pass2")
-                    st.caption("Use 8+ characters with uppercase, lowercase, a number, and a symbol (e.g. `@`, `#`, `!`).")
-                    if st.button("Send Verification Code", type="primary", use_container_width=True):
+                    with st.form("signup_form", clear_on_submit=False):
+                        up_name = st.text_input("Full Name", placeholder="Your name", key="up_name")
+                        up_email = st.text_input("Email address", placeholder="name@example.com", key="up_email")
+                        up_pass = st.text_input("Password", type="password", placeholder="8+ chars, A-Z, a-z, 0-9, symbol", key="up_pass")
+                        up_pass2 = st.text_input("Confirm Password", type="password", placeholder="Re-enter password", key="up_pass2")
+                        st.caption("Use 8+ characters with uppercase, lowercase, a number, and a symbol (e.g. `@`, `#`, `!`).")
+                        signup_submitted = st.form_submit_button("Send Verification Code", type="primary", use_container_width=True)
+                    if signup_submitted:
                         em = up_email.strip().lower()
                         is_strong, pw_msg = validate_strong_password(up_pass)
                         if not up_name.strip() or not em or "@" not in em:
@@ -904,6 +966,7 @@ if not st.session_state["logged_in"]:
                     st.session_state["user_name"] = "Google Student"
                     st.rerun()
                 st.markdown("<div style='text-align:center;color:#64748B;font-size:0.78rem;margin-top:14px;'>Protected by <b>StudyAI</b> • Encrypted login & email verification</div>", unsafe_allow_html=True)
+        st.markdown('</div>', unsafe_allow_html=True)
 
     with right_col:
         panel_html = (
