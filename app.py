@@ -319,9 +319,14 @@ div[data-testid="stForm"]:has(input[aria-label="qa_question_input"]) button[kind
 [data-testid="stSidebar"] [data-baseweb="select"] > div {{
     background: #FFFFFF !important;
     color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
     border-radius: 12px !important;
 }}
-[data-testid="stSidebar"] textarea {{ color: #000000 !important; }}
+[data-testid="stSidebar"] textarea::placeholder {{
+    color: #64748B !important;
+    -webkit-text-fill-color: #64748B !important;
+    opacity: 1 !important;
+}}
 [data-testid="stSidebar"] [data-baseweb="select"] > div,
 [data-testid="stSidebar"] [data-baseweb="select"] input,
 [data-testid="stSidebar"] [data-baseweb="select"] span,
@@ -338,6 +343,7 @@ div[data-testid="stForm"]:has(input[aria-label="qa_question_input"]) button[kind
 [data-baseweb="popover"] li,
 [data-baseweb="popover"] [role="option"] {{
     color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
     background: #FFFFFF !important;
 }}
 [data-baseweb="popover"] [role="option"]:hover {{
@@ -350,46 +356,61 @@ div[data-testid="stForm"]:has(input[aria-label="qa_question_input"]) button[kind
 }}
 [data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] * {{
     color: #1E293B !important;
+    -webkit-text-fill-color: #1E293B !important;
 }}
 [data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button {{
     background: #EEF2FF !important;
     color: #1E1B4B !important;
+    -webkit-text-fill-color: #1E1B4B !important;
     border: 1px solid #A5B4FC !important;
     box-shadow: none !important;
 }}
 
 /* Dark readable text inside sidebar white alert/info/success boxes */
-[data-testid="stSidebar"] [data-testid="stAlert"] {{
+[data-testid="stSidebar"] [data-testid="stAlert"],
+[data-testid="stSidebar"] [data-testid="stAlert"] * {{
     background: #FFFFFF !important;
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+}}
+[data-testid="stSidebar"] [data-testid="stAlert"] {{
     border: 1.5px solid #C7D2FE !important;
     border-radius: 12px !important;
 }}
-[data-testid="stSidebar"] [data-testid="stAlert"] *,
 [data-testid="stSidebar"] [data-testid="stAlert"] p {{
-    color: #1E1B4B !important;
     font-weight: 500 !important;
 }}
 
 /* Global Buttons */
-div.stButton > button,
-div[data-testid="stFormSubmitButton"] > button {{
+div.stButton > button {{
     border-radius: 999px !important; font-weight: 600 !important;
     padding: 0.48rem 1rem !important; font-size: 0.88rem !important;
     transition: all 0.2s ease !important; border: 1.5px solid #CBD5E1 !important;
     background: #FFFFFF !important; color: #1E293B !important;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
 }}
-div.stButton > button:hover,
-div[data-testid="stFormSubmitButton"] > button:hover {{
+div.stButton > button:hover {{
     transform: translateY(-2px);
     border-color: #6366F1 !important;
     box-shadow: 0 6px 16px rgba(67, 56, 202, 0.14) !important;
 }}
-div.stButton > button[kind="primary"],
-div[data-testid="stFormSubmitButton"] > button[kind="primary"] {{
+div.stButton > button[kind="primary"] {{
     background: linear-gradient(90deg, #1E1B4B 0%, #3730A3 100%) !important;
-    color: #FFFFFF !important; border: none !important;
+    color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
+    border: none !important;
     box-shadow: 0 6px 18px rgba(49, 46, 129, 0.30) !important;
+}}
+
+/* Form submit buttons (Sign in ->, Reset Password) */
+[data-testid="stFormSubmitButton"] > button,
+[data-testid="stFormSubmitButton"] > button[kind="primaryFormSubmit"],
+[data-testid="stFormSubmitButton"] > button * {{
+    background: linear-gradient(90deg, #1E1B4B 0%, #3730A3 100%) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
 }}
 
 /* ALWAYS-ON Indigo-Violet Sign Out button */
@@ -421,6 +442,7 @@ div[data-testid="stFormSubmitButton"] > button[kind="primary"] {{
 [data-testid="stSidebar"] [data-testid="stVerticalBlock"]:has(> div > div > .signout-wrap) button *,
 [data-testid="stSidebar"] .signout-wrap + div button * {{
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     background: transparent !important;
     background-color: transparent !important;
     font-weight: 700 !important;
@@ -434,6 +456,7 @@ div[data-testid="stFormSubmitButton"] > button[kind="primary"] {{
 button[kind="headerNoPadding"] {{
     background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%) !important;
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     border: 1.5px solid #C4B5FD !important;
     border-radius: 10px !important;
     box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35) !important;
@@ -445,13 +468,15 @@ button[kind="headerNoPadding"] {{
     color: #FFFFFF !important;
 }}
 
-/* Login tabs & labels in solid black */
-button[data-baseweb="tab"],
-button[data-baseweb="tab"] *,
-[data-testid="stWidgetLabel"],
-[data-testid="stWidgetLabel"] * {{
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
+/* Login page labels, tabs & expander: black ONLY when sidebar is hidden */
+.stApp:has([data-testid="stSidebar"][style*="display: none"]) [data-testid="stWidgetLabel"],
+.stApp:has([data-testid="stSidebar"][style*="display: none"]) [data-testid="stWidgetLabel"] *,
+.stApp:has([data-testid="stSidebar"][style*="display: none"]) button[data-baseweb="tab"],
+.stApp:has([data-testid="stSidebar"][style*="display: none"]) button[data-baseweb="tab"] *,
+.stApp:has([data-testid="stSidebar"][style*="display: none"]) [data-testid="stExpander"] summary,
+.stApp:has([data-testid="stSidebar"][style*="display: none"]) [data-testid="stExpander"] summary * {{
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
     opacity: 1 !important;
 }}
 
@@ -459,6 +484,7 @@ button[data-baseweb="tab"] *,
 div.st-key-google_login_btn > button {{
     background: #FFFFFF !important;
     color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
     border: 1.5px solid #CBD5E1 !important;
     border-radius: 10px !important;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
