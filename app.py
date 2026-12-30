@@ -470,8 +470,8 @@ button[kind="headerNoPadding"] {{
 }}
 .login-auth-scope button[data-baseweb="tab"][aria-selected="true"],
 .login-auth-scope button[data-baseweb="tab"][aria-selected="true"] * {{
-    color: #3730A3 !important;
-    -webkit-text-fill-color: #3730A3 !important;
+    color: #5B21B6 !important;
+    -webkit-text-fill-color: #5B21B6 !important;
     font-weight: 700 !important;
 }}
 .login-auth-scope [data-testid="stWidgetLabel"],
@@ -510,15 +510,15 @@ button[kind="headerNoPadding"] {{
 }}
 .login-auth-scope [data-testid="stFormSubmitButton"] > button,
 .login-auth-scope [data-testid="stFormSubmitButton"] > button[kind="primaryFormSubmit"] {{
-    background: linear-gradient(90deg, #1E1B4B 0%, #3730A3 100%) !important;
-    background-color: #3730A3 !important;
+    background: linear-gradient(90deg, #5B21B6 0%, #7C3AED 100%) !important;
+    background-color: #6D28D9 !important;
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
     border: none !important;
     border-radius: 999px !important;
     font-weight: 700 !important;
     min-height: 44px !important;
-    box-shadow: 0 6px 18px rgba(49, 46, 129, 0.30) !important;
+    box-shadow: 0 6px 18px rgba(109, 40, 217, 0.35) !important;
 }}
 .login-auth-scope [data-testid="stFormSubmitButton"] > button * {{
     color: #FFFFFF !important;
@@ -801,6 +801,82 @@ div.st-key-google_login_btn > button p::before {{
     padding-top: 16px; display: flex; justify-content: space-between;
     align-items: center; flex-wrap: wrap; gap: 8px;
     font-size: 0.8rem; color: #94A3B8; font-weight: 500;
+}}
+
+/* =========================================================
+   FINAL LOGIN OVERRIDE: BLACK TEXT + PURPLE SIGN IN BUTTON
+   ========================================================= */
+div[data-testid="stTabs"] button[data-baseweb="tab"],
+div[data-testid="stTabs"] button[data-baseweb="tab"] *,
+div[data-testid="stTabs"] button[data-baseweb="tab"] p,
+div[data-testid="stTabs"] button[data-baseweb="tab"] div,
+div[data-testid="stTabs"] button[data-baseweb="tab"] span {{
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}}
+div[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"],
+div[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] * {{
+    color: #5B21B6 !important;
+    -webkit-text-fill-color: #5B21B6 !important;
+    font-weight: 700 !important;
+}}
+div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {{
+    background-color: #6D28D9 !important;
+}}
+
+div[data-testid="stForm"] [data-testid="stWidgetLabel"],
+div[data-testid="stForm"] [data-testid="stWidgetLabel"] *,
+div[data-testid="stForm"] label,
+div[data-testid="stForm"] label p,
+div[data-testid="stForm"] label span,
+.login-auth-scope [data-testid="stWidgetLabel"],
+.login-auth-scope [data-testid="stWidgetLabel"] * {{
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}}
+
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary *,
+div[data-testid="stExpander"] summary p,
+div[data-testid="stExpander"] summary span,
+div[data-testid="stExpander"] summary svg {{
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    fill: #000000 !important;
+    stroke: #000000 !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}}
+
+div[data-testid="stFormSubmitButton"] > button,
+div[data-testid="stFormSubmitButton"] > button[kind="primaryFormSubmit"],
+div[data-testid="stFormSubmitButton"] > button[kind="secondaryFormSubmit"],
+div[data-testid="stFormSubmitButton"] > button[data-testid="stBaseButton-primaryFormSubmit"],
+div[data-testid="stFormSubmitButton"] > button[data-testid="stBaseButton-secondaryFormSubmit"] {{
+    background: linear-gradient(90deg, #5B21B6 0%, #7C3AED 100%) !important;
+    background-color: #6D28D9 !important;
+    border: none !important;
+    border-radius: 999px !important;
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    box-shadow: 0 6px 18px rgba(109, 40, 217, 0.35) !important;
+}}
+div[data-testid="stFormSubmitButton"] > button:hover {{
+    background: linear-gradient(90deg, #4C1D95 0%, #6D28D9 100%) !important;
+    background-color: #5B21B6 !important;
+}}
+div[data-testid="stFormSubmitButton"] > button *,
+div[data-testid="stFormSubmitButton"] > button p,
+div[data-testid="stFormSubmitButton"] > button span,
+div[data-testid="stFormSubmitButton"] > button div {{
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    background: transparent !important;
+    font-weight: 700 !important;
 }}
 </style>
 """, unsafe_allow_html=True)
